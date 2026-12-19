@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاجة صغيرة ليكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#4a0d22; --wine-deep:#2e0614; --gold:#d9b46c; --cream:#fbf3e2;
+  --ink:#3b1a24; --rose:#8c1c3c; --blush:#fdf6f4;
+  --script:'Aref Ruqaa','Amiri',serif;
+  --serif:'Amiri','Traditional Arabic','Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--blush);color:var(--ink);font-size:21px;line-height:1.9;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- شاشة القفل ---------- */
+#lock{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:24px;text-align:center;color:var(--gold);
+  background:radial-gradient(ellipse at 50% 30%,var(--wine) 0%,var(--wine-deep) 80%)}
+#lock.gone{display:none}
+#lock svg{width:120px;height:auto}
+#lock .small{font-size:18px;opacity:.85}
+#lock h1{font-family:var(--script);font-weight:700;font-size:50px;line-height:1.5}
+#pw{width:min(300px,100%);padding:10px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;
+  color:var(--cream);text-align:center;font-size:21px}
+#pw::placeholder{color:rgba(217,180,108,.55)}
+#go{padding:9px 46px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);
+  cursor:pointer;font-size:20px;transition:background .2s,color .2s}
+#go:hover{background:var(--gold);color:var(--wine-deep)}
+#err{min-height:28px;font-size:18px;color:#f2a3b4}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- الجواب ---------- */
+#site{display:none}
+#site.show{display:block}
+.letter-wrap{background:var(--wine-deep);padding:32px 16px 40px}
+.letter{max-width:560px;margin:0 auto;background:var(--cream);border:2px dashed var(--gold);outline:6px solid var(--cream);
+  border-radius:10px;padding:34px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.letter .heart{color:var(--rose);font-size:20px}
+.letter h2{font-family:var(--script);font-weight:700;font-size:26px;margin:4px 0 16px}
+.letter p{font-size:23px;white-space:pre-line;text-align:center}
+
+/* ---------- الهدايا ---------- */
+.gifts{max-width:560px;margin:0 auto;padding:44px 16px 24px;text-align:center}
+.gifts h2{font-family:var(--script);font-size:38px;color:var(--wine);line-height:1.6}
+.gifts .sub{font-size:18px;opacity:.7;margin-bottom:22px}
+.bar{display:block;width:100%;background:var(--wine);color:var(--cream);border-radius:8px;padding:10px 12px;
+  margin:28px 0 6px;text-align:center}
+.bar b{display:block;font-family:var(--script);font-weight:700;font-size:22px}
+.bar i{color:var(--gold);font-size:17px}
+.note{font-size:18px;opacity:.7;margin-bottom:14px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid figure{border-radius:12px;overflow:hidden;background:var(--wine);color:var(--cream)}
+.grid img,.grid video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.grid figcaption{font-size:17px;padding:4px 8px 6px;line-height:1.5}
+.empty{grid-column:1/-1;opacity:.6;padding:20px}
+
+/* ---------- الأغنية ---------- */
+.track{background:var(--wine);color:var(--cream);border-radius:22px;padding:26px 20px 30px;margin-top:10px}
+.track h3{font-family:var(--script);font-size:30px;font-weight:700}
+.disc{width:190px;height:190px;margin:16px auto;border-radius:50%;position:relative;
+  background:repeating-radial-gradient(circle,#2a0a14 0 3px,#3a0f1d 3px 6px);border:1px solid rgba(217,180,108,.3)}
+.disc::after{content:"♥";position:absolute;inset:62px;border-radius:50%;background:var(--cream);color:var(--rose);
+  display:flex;align-items:center;justify-content:center;font-size:26px}
+.disc.spin{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-name{font-family:var(--script);font-size:28px;color:var(--gold);line-height:1.6}
+.song-sub{font-size:17px;opacity:.8;margin-bottom:10px}
+.seek{direction:ltr;display:flex;align-items:center;gap:10px;font-size:15px;margin:6px 4px 16px}
+.seek input{flex:1;accent-color:var(--cream)}
+#play{width:60px;height:60px;border-radius:50%;border:0;background:rgba(251,243,226,.85);color:var(--wine);
+  font-size:22px;cursor:pointer}
+
+/* ---------- الرسالة السرية ---------- */
+.secret{padding:20px 0 10px}
+#open{padding:9px 38px;border-radius:999px;border:0;background:var(--wine);color:var(--cream);cursor:pointer;font-size:21px}
+#msg{display:none;margin-top:20px;background:var(--cream);border-radius:16px;padding:30px 20px;
+  box-shadow:0 8px 24px rgba(74,13,34,.2)}
+#msg.show{display:block}
+#msg .heart{color:var(--rose)}
+#msg p{font-family:var(--script);font-size:34px;white-space:pre-line;line-height:1.7}
+footer{text-align:center;padding:30px 16px 50px}
+footer em{display:block;font-family:var(--script);font-style:normal;font-size:25px;color:var(--rose);line-height:1.8}
+footer small{font-size:16px;opacity:.6}
+@media (prefers-reduced-motion:reduce){.disc.spin{animation:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ القفل ============ -->
+<section id="lock" aria-label="صفحة مقفولة">
+  <svg viewBox="0 0 120 84" fill="none" stroke="#d9b46c" stroke-width="1.5" aria-hidden="true">
+    <rect x="2" y="2" width="116" height="80" rx="4" fill="#5a1128"/><path d="M2 2l58 46L118 2M2 82l42-40M118 82L76 42"/>
+  </svg>
+  <div class="small" id="t-eyebrow"></div>
+  <h1 id="t-title"></h1>
+  <div class="small" id="t-hint"></div>
+  <input id="pw" type="password" dir="auto" placeholder="كلمة السر" autocomplete="off" aria-label="كلمة السر">
+  <button id="go" type="button">افتح</button>
+  <div id="err" role="alert"></div>
+</section>
+
+<!-- ============ الموقع ============ -->
+<main id="site">
+  <div class="letter-wrap">
+    <article class="letter">
+      <div class="heart">♥</div>
+      <h2 id="l-title"></h2>
+      <p id="l-body"></p>
+    </article>
+  </div>
+
+  <section class="gifts">
+    <h2>هدايا حلوة ليكي</h2>
+    <p class="sub">كل حاجة هنا قدامك، من غير ما تدوسي على حاجة</p>
+
+    <div class="bar"><b>صورنا</b><i id="p-sub"></i></div>
+    <p class="note" id="p-note"></p>
+    <div class="grid" id="grid"></div>
+
+    <div class="bar"><b>أجمل أغنية</b><i>دوسي تشغيل</i></div>
+    <p class="note">اللي صوتها شبهنا</p>
+    <div class="track">
+      <h3>أغنيتنا</h3>
+      <div class="disc" id="disc"></div>
+      <div class="song-name" id="s-name"></div>
+      <div class="song-sub">الأغنية اللي بعتّها لينا</div>
+      <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="التقديم"><span id="dur">0:00</span></div>
+      <button id="play" type="button" aria-label="تشغيل">▶</button>
+    </div>
+
+    <div class="secret">
+      <div class="bar"><b>رسالة سرية</b><i>آخر حاجة</i></div>
+      <button id="open" type="button">افتحيها</button>
+      <div id="msg"><div class="heart">♥</div><p id="secret-text"></p></div>
+    </div>
+  </section>
+
+  <footer><em id="f-line"></em><small>اتعمل بحب ♥</small></footer>
+</main>
+
+<script>
+/* =====================================================
+   عدّل هنا بس — كل اللي عايز تغيّره في الجزء ده
+   ===================================================== */
+const CONFIG = {
+  password: "حبي",                        // كلمة السر (عربي أو إنجليزي)
+  lock: {
+    eyebrow: "حاجة صغيرة",
+    title: "ليكي إنتي",
+    hint: "اكتبي كلمة السر عشان تفتحيها"
+  },
+  letter: {
+    title: "إلى أغلى حد عندي",
+    body: "اكتب جوابك هنا.\n\nقولها هي إيه بالنسبالك بكلامك إنت.\n\nكل لحظة بنقضيها سوا هدية."
+  },
+  photosSub: "كلهم هنا",
+  photosNote: "بصّي على كل واحدة براحتك.",
+  // حط الصور والفيديوهات في فولدر اسمه images جنب index.html
+  photos: [
+    { src: "images/1.jpg", caption: "ساعة الغروب جنب البحر" },
+    { src: "images/2.jpg", caption: "إيدك وإيدي" },
+    { src: "images/3.mp4", caption: "اليوم ده" }
+  ],
+  song: { src: "music/song.mp3", name: "اسم أغنيتنا هنا" },   // حط الأغنية في فولدر music
+  secret: "بحبك",
+  footerLine: "كنت هختارك تاني وتاني ♥"
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+$("t-eyebrow").textContent = CONFIG.lock.eyebrow;
+$("t-title").textContent = CONFIG.lock.title;
+$("t-hint").textContent = CONFIG.lock.hint;
+$("l-title").textContent = CONFIG.letter.title;
+$("l-body").textContent = CONFIG.letter.body;
+$("p-sub").textContent = CONFIG.photosSub;
+$("p-note").textContent = CONFIG.photosNote;
+$("s-name").textContent = CONFIG.song.name;
+$("secret-text").textContent = CONFIG.secret;
+$("f-line").textContent = CONFIG.footerLine;
+
+/* فتح القفل */
+function unlock(){
+  if ($("pw").value.trim().toLowerCase() === CONFIG.password.toLowerCase()){
+    $("lock").classList.add("gone");
+    $("site").classList.add("show");
+    window.scrollTo(0,0);
+  } else {
+    $("err").textContent = "كلمة السر غلط، جرّبي تاني";
+    $("pw").classList.remove("shake"); void $("pw").offsetWidth; $("pw").classList.add("shake");
+    $("pw").select();
+  }
+}
+$("go").addEventListener("click", unlock);
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+
+/* الصور والفيديوهات (أي ملف مش موجود بيتشال لوحده) */
+const grid = $("grid");
+CONFIG.photos.forEach(p => {
+  const fig = document.createElement("figure");
+  const isVideo = /\.(mp4|webm|mov)$/i.test(p.src);
+  const el = document.createElement(isVideo ? "video" : "img");
+  el.src = p.src;
+  if (isVideo){ el.controls = true; el.playsInline = true; el.preload = "metadata"; }
+  else { el.alt = p.caption || ""; el.loading = "lazy"; }
+  el.addEventListener("error", () => fig.remove());
+  const cap = document.createElement("figcaption");
+  cap.textContent = p.caption || "";
+  fig.append(el, cap);
+  grid.append(fig);
+});
+setTimeout(() => {
+  if (!grid.children.length){
+    const d = document.createElement("div");
+    d.className = "empty"; d.textContent = "ضيف صورك في فولدر images";
+    grid.append(d);
+  }
+}, 2500);
+
+/* الأغنية */
+const audio = new Audio(CONFIG.song.src);
+audio.preload = "metadata";
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+$("play").addEventListener("click", () => {
+  if (audio.paused){ audio.play().catch(()=>{ $("s-name").textContent = "ضيف الأغنية في فولدر music"; }); }
+  else audio.pause();
+});
+audio.addEventListener("play",  () => { $("play").textContent = "❚❚"; $("disc").classList.add("spin"); });
+audio.addEventListener("pause", () => { $("play").textContent = "▶";  $("disc").classList.remove("spin"); });
+audio.addEventListener("ended", () => { $("seek").value = 0; });
+audio.addEventListener("loadedmetadata", () => { $("dur").textContent = fmt(audio.duration); });
+audio.addEventListener("timeupdate", () => {
+  $("cur").textContent = fmt(audio.currentTime);
+  if (audio.duration) $("seek").value = (audio.currentTime / audio.duration) * 100;
+});
+$("seek").addEventListener("input", e => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
+
+/* الرسالة السرية */
+$("open").addEventListener("click", () => {
+  $("msg").classList.toggle("show");
+  $("open").textContent = $("msg").classList.contains("show") ? "اقفليها" : "افتحيها";
+});
+</script>
+</body>
+</html>
